@@ -512,6 +512,20 @@ export const Index: React.FC = () => {
 			<Folder name="WhatsNew">
 				<WhatsNewRoot />
 			</Folder>
+			<Folder name="summer-memories">
+				<Composition
+					id="SummerMemories"
+					lazyComponent={async () => {
+						const {SummerMemories} =
+							await import('./SummerMemories/SummerMemories');
+						return {default: SummerMemories};
+					}}
+					durationInFrames={1440}
+					fps={24}
+					width={1920}
+					height={1080}
+				/>
+			</Folder>
 			<Composition
 				id="AnimatedBarChart"
 				component={BarChart}
