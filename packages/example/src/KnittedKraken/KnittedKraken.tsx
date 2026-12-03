@@ -305,13 +305,7 @@ const SeaLayer: React.FC<{i: number; f: number; foam: boolean}> = ({
 	}
 	return (
 		<g>
-			<path
-				d={body}
-				fill={L.color}
-				stroke="#081a30"
-				strokeWidth={4}
-				filter="url(#felt)"
-			/>
+			<path d={body} fill={L.color} stroke="#081a30" strokeWidth={4} />
 			<polyline
 				points={stitch}
 				fill="none"
@@ -321,7 +315,7 @@ const SeaLayer: React.FC<{i: number; f: number; foam: boolean}> = ({
 				strokeDasharray="9 7"
 			/>
 			{foamPts.map((p, j) => (
-				<g key={j} filter="url(#felt)">
+				<g key={j}>
 					<circle cx={p.x - 10} cy={p.y + 2} r={8} fill="#f7f3ea" />
 					<circle cx={p.x + 2} cy={p.y - 3} r={11} fill="#ffffff" />
 					<circle cx={p.x + 14} cy={p.y + 3} r={7} fill="#eef2f6" />
@@ -343,7 +337,7 @@ const Whirlpool: React.FC<{f: number}> = ({f}) => {
 		.map((_, i) => i)
 		.reverse();
 	return (
-		<g opacity={Math.min(1, wI * 1.4)} filter="url(#felt)">
+		<g opacity={Math.min(1, wI * 1.4)}>
 			{rings.map((i) => {
 				const rx = (110 + i * 95) * (0.3 + 0.7 * wI);
 				const ry = rx * 0.32;
@@ -409,7 +403,7 @@ const KrakenHead: React.FC<{f: number; h: number; unravel: number}> = ({
 			transform={`translate(${H.x} ${H.y}) scale(${1 - unravel * 0.3} ${1 - unravel * 0.7})`}
 			opacity={1 - unravel}
 		>
-			<g filter="url(#felt)">
+			<g>
 				<path
 					d="M -230 260 C -270 -120 -130 -340 0 -340 C 130 -340 270 -120 230 260 Z"
 					fill={FELT_PURPLE}
@@ -984,7 +978,6 @@ const ThreadSail: React.FC<{f: number}> = ({f}) => {
 				d="M -280 -500 L 280 -500 Q 300 -300 285 -110 Q 0 -80 -285 -110 Q -300 -300 -280 -500 Z"
 				fill="#f6ecd8"
 				opacity={backing}
-				filter="url(#felt)"
 			/>
 			{new Array(THREADS).fill(0).map((_, i) => {
 				const row = i / (THREADS - 1);
@@ -1097,7 +1090,7 @@ const Ship: React.FC<{f: number; h: number}> = ({f, h}) => {
 				strokeWidth={3}
 				strokeDasharray="10 4"
 			/>
-			<g filter="url(#felt)">
+			<g>
 				<rect
 					x={-11}
 					y={-525}
@@ -1138,7 +1131,7 @@ const Ship: React.FC<{f: number; h: number}> = ({f, h}) => {
 					stroke="#4a2d18"
 					strokeWidth={3}
 				/>
-				<g clipPath="url(#kk-sail)" filter="url(#felt)">
+				<g clipPath="url(#kk-sail)">
 					{[0, 1, 2].map((r) =>
 						[0, 1, 2].map((c) => (
 							<rect
@@ -1187,7 +1180,7 @@ const Ship: React.FC<{f: number; h: number}> = ({f, h}) => {
 				</g>
 			</g>
 			<ThreadSail f={f} />
-			<g filter="url(#felt)">
+			<g>
 				<line
 					x1={300}
 					y1={-30}
@@ -1363,7 +1356,7 @@ const Ship: React.FC<{f: number; h: number}> = ({f, h}) => {
 							<circle cx={-12 + i * 8} cy={y + 6} r={4} fill={SUCKER} />
 						</g>
 					))}
-					<g filter="url(#felt)">
+					<g>
 						{[
 							[-18, -275, 24],
 							[16, -280, 22],
@@ -1566,7 +1559,14 @@ export const KnittedKraken: React.FC = () => {
 		<AbsoluteFill style={{backgroundColor: '#050a16', overflow: 'hidden'}}>
 			<svg viewBox="0 0 1920 1080" width="100%" height="100%">
 				<defs>
-					<filter id="felt" x="-5%" y="-5%" width="110%" height="110%">
+					<filter
+						id="felt"
+						filterUnits="userSpaceOnUse"
+						x={0}
+						y={0}
+						width={1920}
+						height={1080}
+					>
 						<feTurbulence
 							type="fractalNoise"
 							baseFrequency="0.8"
@@ -1622,130 +1622,139 @@ export const KnittedKraken: React.FC = () => {
 						<stop offset="1" stopColor="#ffb347" stopOpacity={0} />
 					</radialGradient>
 				</defs>
-				<g
-					transform={`translate(${960 + jx} ${540 + jy}) rotate(${crot}) scale(${cs}) translate(${-cx} ${-cy})`}
-				>
-					<rect
-						x={-1400}
-						y={-1000}
-						width={4720}
-						height={3400}
-						fill="url(#kk-sky)"
-					/>
-					{dawn > 0 ? (
-						<g
-							transform={`translate(1650 ${sunY}) rotate(${f * 0.6})`}
-							filter="url(#felt)"
-						>
-							{new Array(12).fill(0).map((_, i) => (
-								<line
-									key={i}
-									x1={0}
-									y1={-110}
-									x2={0}
-									y2={-150}
-									transform={`rotate(${i * 30})`}
-									stroke="#ffcf5c"
-									strokeWidth={14}
-									strokeLinecap="round"
-								/>
-							))}
-							<circle r={92} fill="#ffcf5c" stroke="#e8a33a" strokeWidth={6} />
-							<circle
-								r={78}
-								fill="none"
-								stroke="#fff3c4"
-								strokeWidth={3}
-								strokeDasharray="8 6"
-							/>
-						</g>
-					) : null}
-					{CLOUDS.map((c, i) => {
-						const x = ((c.x - f * c.speed + 1400) % 3600) - 1000;
-						return (
-							<g key={i} transform={`translate(${x} ${c.y}) scale(${c.s})`}>
-								<g filter="url(#felt)">
-									{PUFFS.map(([dx, dy, r], j) => (
-										<circle key={j} cx={dx} cy={dy} r={r} fill={cloudColor} />
-									))}
-								</g>
-								{PUFFS.map(([dx, dy, r], j) => (
-									<circle
-										key={j}
-										cx={dx}
-										cy={dy}
-										r={r - 8}
-										fill="none"
-										stroke="#c9d6f0"
-										strokeOpacity={0.25}
-										strokeWidth={2}
-										strokeDasharray="7 6"
+				<g filter="url(#felt)">
+					<g
+						transform={`translate(${960 + jx} ${540 + jy}) rotate(${crot}) scale(${cs}) translate(${-cx} ${-cy})`}
+					>
+						<rect
+							x={-1400}
+							y={-1000}
+							width={4720}
+							height={3400}
+							fill="url(#kk-sky)"
+						/>
+						{dawn > 0 ? (
+							<g transform={`translate(1650 ${sunY}) rotate(${f * 0.6})`}>
+								{new Array(12).fill(0).map((_, i) => (
+									<line
+										key={i}
+										x1={0}
+										y1={-110}
+										x2={0}
+										y2={-150}
+										transform={`rotate(${i * 30})`}
+										stroke="#ffcf5c"
+										strokeWidth={14}
+										strokeLinecap="round"
 									/>
 								))}
-							</g>
-						);
-					})}
-					{LIGHTNING.map((l) =>
-						f >= l && f < l + 6 ? (
-							<path
-								key={l}
-								d={`M ${300 + random(`lx${l}`) * 1300} -300 l -60 260 l 70 0 l -90 280 l 170 -340 l -80 0 l 60 -200 Z`}
-								fill="#ffe066"
-								stroke="#c79a1a"
-								strokeWidth={4}
-								filter="url(#felt)"
-							/>
-						) : null,
-					)}
-					<SeaLayer i={0} f={f} foam={false} />
-					<SeaLayer i={1} f={f} foam={false} />
-					<KrakenHead f={f} h={h} unravel={unravel} />
-					<SeaLayer i={2} f={f} foam={false} />
-					<Whirlpool f={f} />
-					<Ship f={f} h={h} />
-					<g filter="url(#felt)" opacity={1 - unravel}>
-						{tents.map((t, i) => (
-							<TentacleBody
-								key={i}
-								pts={t.pts}
-								from={0}
-								to={i === 3 && f >= CUT ? cutT : t.grow}
-								w0={t.w0}
-								w1={t.w1}
-								widthMul={1 - unravel * 0.8}
-							/>
-						))}
-						{f >= CUT && tipFall < 70 ? (
-							<g
-								transform={`translate(${tipFall * 2} ${0.45 * tipFall * tipFall}) rotate(${tipFall * 4} ${tipCenter.x} ${tipCenter.y})`}
-								opacity={k(tipFall, [45, 70], [1, 0])}
-							>
-								<TentacleBody
-									pts={[tipPts[0], tipPts[3], tipPts[5], tipPts[8]]}
-									from={0}
-									to={1}
-									w0={lerp(t4cut[3].w0, t4cut[3].w1, cutT)}
-									w1={t4cut[3].w1}
-									widthMul={1}
+								<circle
+									r={92}
+									fill="#ffcf5c"
+									stroke="#e8a33a"
+									strokeWidth={6}
+								/>
+								<circle
+									r={78}
+									fill="none"
+									stroke="#fff3c4"
+									strokeWidth={3}
+									strokeDasharray="8 6"
 								/>
 							</g>
 						) : null}
+						{CLOUDS.map((c, i) => {
+							const x = ((c.x - f * c.speed + 1400) % 3600) - 1000;
+							return (
+								<g key={i} transform={`translate(${x} ${c.y}) scale(${c.s})`}>
+									<g>
+										{PUFFS.map(([dx, dy, r], j) => (
+											<circle key={j} cx={dx} cy={dy} r={r} fill={cloudColor} />
+										))}
+									</g>
+									{PUFFS.map(([dx, dy, r], j) => (
+										<circle
+											key={j}
+											cx={dx}
+											cy={dy}
+											r={r - 8}
+											fill="none"
+											stroke="#c9d6f0"
+											strokeOpacity={0.25}
+											strokeWidth={2}
+											strokeDasharray="7 6"
+										/>
+									))}
+								</g>
+							);
+						})}
+						{LIGHTNING.map((l) =>
+							f >= l && f < l + 6 ? (
+								<path
+									key={l}
+									d={`M ${300 + random(`lx${l}`) * 1300} -300 l -60 260 l 70 0 l -90 280 l 170 -340 l -80 0 l 60 -200 Z`}
+									fill="#ffe066"
+									stroke="#c79a1a"
+									strokeWidth={4}
+								/>
+							) : null,
+						)}
+						<SeaLayer i={0} f={f} foam={false} />
+						<SeaLayer i={1} f={f} foam={false} />
+						<KrakenHead f={f} h={h} unravel={unravel} />
+						<SeaLayer i={2} f={f} foam={false} />
+						<Whirlpool f={f} />
+						<Ship f={f} h={h} />
+						<g opacity={1 - unravel}>
+							{tents.map((t, i) => (
+								<TentacleBody
+									key={i}
+									pts={t.pts}
+									from={0}
+									to={i === 3 && f >= CUT ? cutT : t.grow}
+									w0={t.w0}
+									w1={t.w1}
+									widthMul={1 - unravel * 0.8}
+								/>
+							))}
+							{f >= CUT && tipFall < 70 ? (
+								<g
+									transform={`translate(${tipFall * 2} ${0.45 * tipFall * tipFall}) rotate(${tipFall * 4} ${tipCenter.x} ${tipCenter.y})`}
+									opacity={k(tipFall, [45, 70], [1, 0])}
+								>
+									<TentacleBody
+										pts={[tipPts[0], tipPts[3], tipPts[5], tipPts[8]]}
+										from={0}
+										to={1}
+										w0={lerp(t4cut[3].w0, t4cut[3].w1, cutT)}
+										w1={t4cut[3].w1}
+										widthMul={1}
+									/>
+								</g>
+							) : null}
+						</g>
+						<SeaLayer i={3} f={f} foam />
+						<SeaLayer i={4} f={f} foam />
+						<SeaLayer i={5} f={f} foam={false} />
+						<Swoosh at={cutPoint} f={f} f0={CUT - 4} angle={20} />
+						<Bits
+							at={cutPoint}
+							f={f}
+							f0={CUT}
+							seed="cut"
+							count={18}
+							spread={6}
+						/>
+						<Swoosh at={K} f={f} f0={SNAP - 4} angle={-10} />
+						<Bits at={K} f={f} f0={SNAP} seed="snap" count={40} spread={9} />
+						<circle
+							cx={lantern.x}
+							cy={lantern.y}
+							r={260 * (0.9 + lanternFlicker * 0.1)}
+							fill="url(#kk-lantern)"
+							opacity={0.55 + lanternFlicker * 0.3}
+						/>
 					</g>
-					<SeaLayer i={3} f={f} foam />
-					<SeaLayer i={4} f={f} foam />
-					<SeaLayer i={5} f={f} foam={false} />
-					<Swoosh at={cutPoint} f={f} f0={CUT - 4} angle={20} />
-					<Bits at={cutPoint} f={f} f0={CUT} seed="cut" count={18} spread={6} />
-					<Swoosh at={K} f={f} f0={SNAP - 4} angle={-10} />
-					<Bits at={K} f={f} f0={SNAP} seed="snap" count={40} spread={9} />
-					<circle
-						cx={lantern.x}
-						cy={lantern.y}
-						r={260 * (0.9 + lanternFlicker * 0.1)}
-						fill="url(#kk-lantern)"
-						style={{mixBlendMode: 'screen'}}
-						opacity={0.55 + lanternFlicker * 0.3}
-					/>
 				</g>
 				<g opacity={storm * 0.55}>
 					{new Array(90).fill(0).map((_, i) => {
