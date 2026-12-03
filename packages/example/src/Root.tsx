@@ -526,6 +526,20 @@ export const Index: React.FC = () => {
 					height={1080}
 				/>
 			</Folder>
+			<Folder name="knitted-kraken">
+				<Composition
+					id="KnittedKraken"
+					lazyComponent={async () => {
+						const {KnittedKraken} =
+							await import('./KnittedKraken/KnittedKraken');
+						return {default: KnittedKraken};
+					}}
+					durationInFrames={900}
+					fps={24}
+					width={1920}
+					height={1080}
+				/>
+			</Folder>
 			<Composition
 				id="AnimatedBarChart"
 				component={BarChart}
